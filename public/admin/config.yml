@@ -1,30 +1,58 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: dorsegal36-ui/author
   branch: main
+  auth_methods: [token]
+
+site_url: https://quietfictions.com
+display_url: https://quietfictions.com
+app_title: Quiet Fictions
 
 media_folder: public/uploads
 public_folder: /uploads
-publish_mode: editorial_workflow
+
+slug:
+  encoding: unicode
+
+output:
+  omit_empty_optional_fields: true
+  yaml:
+    quote: double
 
 collections:
   - name: stories
     label: Stories
+    label_singular: Story
     folder: src/content/stories
     create: true
     slug: "{{slug}}"
+    editor:
+      preview: false
+    summary: "{{title}} {{draft | ternary('(hidden)', '')}}"
+    sortable_fields:
+      fields: [writtenAt, publishedAt, title]
+      default: { field: writtenAt, direction: descending }
+    view_filters:
+      - { label: Hidden, field: draft, pattern: true }
+      - { label: Public, field: draft, pattern: false }
     fields:
       - { label: Title, name: title, widget: string }
+      - label: Hidden
+        name: draft
+        widget: boolean
+        default: true
+        hint: "On: the story is not on your website. Off: everyone can read it."
       - label: Language
         name: language
         widget: select
         options:
-          - { label: English, value: english }
-          - { label: Spanish, value: spanish }
           - { label: Hebrew, value: hebrew }
-      - { label: Written At, name: writtenAt, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
-      - { label: Published At, name: publishedAt, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
-      - { label: Draft, name: draft, widget: boolean, default: false }
-      - { label: Series, name: series, widget: string, required: false }
-      - { label: Part, name: part, widget: number, value_type: int, min: 1, required: false }
-      - { label: Source File, name: sourceFile, widget: string, required: false }
-      - { label: Body, name: body, widget: markdown }
+          - { label: Spanish, value: spanish }
+          - { label: English, value: english }
+      - { label: Story, name: body, widget: markdown, buttons: [bold, italic], editor_components: [], modes: [rich_text] }
+      - { label: Written on, name: writtenAt, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}" }
+      - { label: Published on, name: publishedAt, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}", hint: "The newest date is shown first on the home page." }
+      - { label: Series, name: series, widget: string, required: false, hint: "Only if the story is part of a series. Use the same name for every part." }
+      - { label: Part, name: part, widget: number, value_type: int, min: 1, required: false, hint: "Its number in the series." }
+      - { label: Author, name: author, widget: hidden, default: Dor Segal }
+      - { label: Source File, name: sourceFile, widget: hidden }

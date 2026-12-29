@@ -16,9 +16,11 @@ npm run dev
 npm run build
 ```
 
-## Admin Editing
+## Writing and Editing Stories
 
-The admin interface lives at `/admin/`. On Netlify, enable Identity and Git Gateway, then invite the site owner as a user. After login, stories can be created, edited, drafted, and published from the browser.
+Open `/admin/` and choose "Sign In Using Access Token". The token is created on GitHub by the owner of this repository, with Contents set to read and write. New stories start as hidden; turn "Hidden" off and save to make a story public. The site updates a few minutes after each save.
+
+Hidden stories are not on the website, but while this repository is public anyone can still find them on GitHub.
 
 ## Comments
 

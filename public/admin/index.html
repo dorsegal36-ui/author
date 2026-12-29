@@ -3,10 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Stories Admin</title>
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <meta name="robots" content="noindex" />
+    <title>Write | Quiet Fictions</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <style>
+      /* Hebrew runs from the right and English and Spanish from the left, paragraph by paragraph. */
+      [contenteditable='true'],
+      [contenteditable='true'] p,
+      textarea,
+      input[type='text'] {
+        unicode-bidi: plaintext;
+        text-align: start;
+      }
+
+      /* Room to write. */
+      [contenteditable='true'] {
+        min-height: 55vh !important;
+        font-family: Georgia, serif !important;
+        font-size: 1.25rem !important;
+        line-height: 1.65 !important;
+      }
+    </style>
   </head>
   <body>
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <!-- Pinned to one version, and the browser refuses the file if it was altered. -->
+    <script
+      src="https://unpkg.com/@sveltia/cms@5.7.5/dist/sveltia-cms.js"
+      integrity="sha384-MGjGSamA+FBKp+j3i0THLxrF/yTkpL5pZ7TWAAkrc5wa34K0eVqVM2i+n3YAId6U"
+      crossorigin="anonymous"
+    ></script>
   </body>
 </html>
