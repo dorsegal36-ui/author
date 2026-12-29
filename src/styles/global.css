@@ -809,10 +809,6 @@ textarea:focus-visible {
   margin: 0;
 }
 
-.site-footer a {
-  color: inherit;
-}
-
 /* Where one shelf is too short, a language moves to the next shelf down. */
 @media (min-width: 641px) and (max-width: 1060px) {
   .shelf {
