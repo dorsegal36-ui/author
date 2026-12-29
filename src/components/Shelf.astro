@@ -24,7 +24,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
               lang={languageCodes[group.language]}
               style={`--minutes: ${readingMinutes(story.body)}`}
             >
-              {story.data.title.trim()}
+              <span class={/[\u0590-\u05ff]/.test(story.data.title) ? 'spine-hebrew' : undefined}>{story.data.title.trim()}</span>
             </a>
           ))}
         </div>
