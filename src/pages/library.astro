@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getPublishedStories, getStoryAuthor, getStorySlug, languageCodes, storiesByLanguage } from '@/lib/stories';
+import { partTitle, seriesLabel } from '@/lib/series.mjs';
 import { formatWrittenYear } from '@/lib/storyDates.mjs';
 import { storySearchText } from '@/lib/storySearch.mjs';
 
@@ -16,7 +17,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 
     <div class="library-search">
       <label for="story-search">Search stories</label>
-      <input id="story-search" type="search" placeholder="Search by title or author" autocomplete="off" />
+      <input id="story-search" type="search" placeholder="Search by title" autocomplete="off" />
       <p id="story-search-status" aria-live="polite">{stories.length} stories</p>
     </div>
 
@@ -40,9 +41,9 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
                 data-story-card
                 data-search={storySearchText({ title: story.data.title, author: getStoryAuthor(story) })}
               >
-                <strong lang={languageCodes[story.data.language]}>{story.data.title}</strong>
+                <strong lang={languageCodes[story.data.language]}>{partTitle(story.data)}</strong>
                 <span class="story-meta">
-                  <span>{getStoryAuthor(story)}</span>
+                  {story.data.series && <span>{seriesLabel(story, stories)}</span>}
                   <span>{formatWrittenYear(story.data.writtenAt)}</span>
                 </span>
               </a>

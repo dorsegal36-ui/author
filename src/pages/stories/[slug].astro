@@ -1,25 +1,24 @@
 ---
 import Comments from '@/components/Comments.astro';
+import Newsletter from '@/components/Newsletter.astro';
 import StoryLayout from '@/layouts/StoryLayout.astro';
 import { getPublishedStories, getStorySlug } from '@/lib/stories';
+import { findNextStory, seriesParts } from '@/lib/series.mjs';
 
 export async function getStaticPaths() {
   const stories = await getPublishedStories();
-  return stories.map((story) => {
-    const sameLanguage = stories.filter((other) => other.data.language === story.data.language);
-    const next = sameLanguage[(sameLanguage.indexOf(story) + 1) % sameLanguage.length];
-    return {
-      params: { slug: getStorySlug(story) },
-      props: { story, nextStory: next === story ? undefined : next }
-    };
-  });
+  return stories.map((story) => ({
+    params: { slug: getStorySlug(story) },
+    props: { story, nextStory: findNextStory(story, stories), parts: seriesParts(story, stories) }
+  }));
 }
 
-const { story, nextStory } = Astro.props;
+const { story, nextStory, parts } = Astro.props;
 const { Content } = await story.render();
 ---
 
-<StoryLayout story={story} nextStory={nextStory}>
+<StoryLayout story={story} nextStory={nextStory} parts={parts}>
   <Content />
+  <Newsletter slot="newsletter" />
   <Comments slot="comments" pageIdentifier={getStorySlug(story)} pageTitle={story.data.title} />
 </StoryLayout>

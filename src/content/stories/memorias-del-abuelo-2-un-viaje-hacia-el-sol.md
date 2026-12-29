@@ -1,5 +1,7 @@
 ---
 title: Memorias del abuelo - 2 - Un viaje hacia el sol
+series: "Memorias del abuelo"
+part: 2
 language: spanish
 author: "Dor Segal"
 writtenAt: 2026-03-04

@@ -1,14 +1,24 @@
 ---
 import '../styles/global.css';
+import { SITE_AUTHOR, SITE_NAME } from '@/lib/site.mjs';
 
 interface Props {
   title: string;
   description?: string;
+  image?: string;
+  type?: 'website' | 'article';
 }
 
-const { title, description = 'A multilingual archive of short stories.' } = Astro.props;
-const pageTitle = title === 'Stories' ? title : `${title} | Stories`;
+const {
+  title,
+  description = `Short stories by ${SITE_AUTHOR}, in Hebrew, Spanish and English.`,
+  image = 'home',
+  type = 'website'
+} = Astro.props;
+const pageTitle = title === SITE_NAME ? `${SITE_NAME} | Short stories by ${SITE_AUTHOR}` : `${title} | ${SITE_NAME}`;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(`${basePath}/og/${encodeURIComponent(image)}.png`, Astro.site).href;
 const isLibrary = Astro.url.pathname.replace(/(\.html|\/)$/, '').endsWith('/library');
 ---
 
@@ -20,7 +30,17 @@ const isLibrary = Astro.url.pathname.replace(/(\.html|\/)$/, '').endsWith('/libr
     <meta name="description" content={description} />
     <meta name="theme-color" content="#fff4e2" />
     <link rel="icon" type="image/svg+xml" href={`${basePath}/favicon.svg`} />
+    <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href={`${basePath}/rss.xml`} />
     <title>{pageTitle}</title>
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title === SITE_NAME ? pageTitle : title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline id="light-script">
       // Daylight or evening light: the reader's saved choice, otherwise the device setting.
       (() => {
@@ -63,7 +83,7 @@ const isLibrary = Astro.url.pathname.replace(/(\.html|\/)$/, '').endsWith('/libr
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href={`${basePath}/`}>Stories</a>
+      <a class="brand" href={`${basePath}/`}>{SITE_NAME}</a>
       <nav aria-label="Primary navigation">
         <button class="light-toggle" type="button" data-light-toggle>
           <span class="to-evening">Evening light</span>
@@ -75,5 +95,9 @@ const isLibrary = Astro.url.pathname.replace(/(\.html|\/)$/, '').endsWith('/libr
     <main>
       <slot />
     </main>
+    <footer class="site-footer">
+      <p>{SITE_NAME}, short stories by {SITE_AUTHOR}</p>
+      <a href={`${basePath}/rss.xml`}>RSS feed</a>
+    </footer>
   </body>
 </html>

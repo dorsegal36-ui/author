@@ -24,5 +24,7 @@ collections:
       - { label: Written At, name: writtenAt, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
       - { label: Published At, name: publishedAt, widget: datetime, date_format: "YYYY-MM-DD", time_format: false }
       - { label: Draft, name: draft, widget: boolean, default: false }
+      - { label: Series, name: series, widget: string, required: false }
+      - { label: Part, name: part, widget: number, value_type: int, min: 1, required: false }
       - { label: Source File, name: sourceFile, widget: string, required: false }
       - { label: Body, name: body, widget: markdown }

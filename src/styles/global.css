@@ -689,6 +689,120 @@ textarea:focus-visible {
   display: none;
 }
 
+/* Books of one series share a colour and stand as a set. */
+.book[data-series] {
+  background: color-mix(in srgb, var(--cover) 72%, black);
+}
+
+.series-name {
+  margin: 0 0 0.9rem;
+  font-size: 1.2rem;
+}
+
+.series-parts {
+  margin-top: 4rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.75rem;
+}
+
+.series-parts h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.series-parts ol {
+  margin: 0;
+  padding-inline-start: 1.4em;
+  font-size: 1.2rem;
+  line-height: 1.9;
+}
+
+.series-parts [aria-current] {
+  font-weight: 600;
+}
+
+.newsletter {
+  margin-top: 4rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+.comments-wrap .newsletter {
+  margin: 0 0 3.5rem;
+}
+
+.newsletter h2 {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 500;
+}
+
+.newsletter p {
+  margin: 0.4rem 0 1.2rem;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.newsletter-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem 0.75rem;
+}
+
+.newsletter label {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+
+.newsletter input {
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.1rem;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+}
+
+.newsletter button {
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--paper);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 0.7rem 1.2rem;
+}
+
+.newsletter button:hover {
+  background: var(--accent-strong);
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  max-width: 1040px;
+  margin: 3rem auto 0;
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 1.25rem 2.5rem;
+  color: var(--muted);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: inherit;
+}
+
 /* Where one shelf is too short, a language moves to the next shelf down. */
 @media (min-width: 641px) and (max-width: 1060px) {
   .shelf {
@@ -734,6 +848,10 @@ textarea:focus-visible {
 
   .group-cover p {
     margin: 0;
+  }
+
+  .newsletter-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .story-card {
