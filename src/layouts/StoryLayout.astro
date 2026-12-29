@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import Listen from '@/components/Listen.astro';
 import { getStoryAuthor, isRtl, languageCodes, getStorySlug, languageLabels, type Story } from '@/lib/stories';
 import { partTitle, seriesLabel } from '@/lib/series.mjs';
 import { formatReadingTime, storyOpening } from '@/lib/storyReading.mjs';
@@ -31,6 +32,7 @@ const author = getStoryAuthor(story);
         <span>{writtenYear}</span>
         <span dir="ltr">{formatReadingTime(story.body)}</span>
       </p>
+      {story.data.audio && <Listen src={story.data.audio} author={author} />}
     </header>
     <div class="story-text">
       <div class="story-body" lang={languageCode}>

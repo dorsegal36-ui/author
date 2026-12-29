@@ -709,6 +709,71 @@ textarea:focus-visible {
   font-size: 1.2rem;
 }
 
+/* The author's voice, on the cover. */
+.listen {
+  margin-top: 1.75rem;
+}
+
+.listen button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--on-cover);
+  color: var(--cover);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.15rem;
+  padding: 0.4rem 1.5rem 0.4rem 1.2rem;
+}
+
+.listen button:focus-visible,
+.listen input:focus-visible {
+  outline-color: var(--on-cover);
+}
+
+.listen svg {
+  width: 1.15rem;
+  fill: currentColor;
+}
+
+.listen-pause,
+.is-playing .listen-play {
+  display: none;
+}
+
+.is-playing .listen-pause {
+  display: block;
+}
+
+.listen-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 340px;
+  margin: 0.9rem auto 0;
+  visibility: hidden;
+}
+
+.is-started .listen-progress {
+  visibility: visible;
+}
+
+.listen-progress input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--on-cover);
+  cursor: pointer;
+}
+
+.listen-progress span {
+  font-variant-numeric: tabular-nums;
+}
+
 .series-parts {
   margin-top: 4rem;
   border-top: 1px solid var(--line);

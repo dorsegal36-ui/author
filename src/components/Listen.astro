@@ -1,0 +1,64 @@
+---
+interface Props {
+  src: string;
+  author: string;
+}
+
+const { src, author } = Astro.props;
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="listen" data-listen dir="ltr">
+  <audio src={`${basePath}${src}`} preload="metadata"></audio>
+  <button type="button" data-listen-toggle>
+    <svg class="listen-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+    <svg class="listen-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
+    <span data-listen-label data-play={`Listen to ${author} read it`}>Listen to {author} read it</span>
+  </button>
+  <div class="listen-progress">
+    <input type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the recording" data-listen-seek />
+    <span data-listen-time></span>
+  </div>
+</div>
+
+<script is:inline id="listen-script">
+  (() => {
+    if (window.listenReady) return;
+    window.listenReady = true;
+    const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+
+    const refresh = (audio) => {
+      const root = audio.closest('[data-listen]');
+      if (!root) return;
+      const label = root.querySelector('[data-listen-label]');
+      const known = Number.isFinite(audio.duration);
+      root.classList.toggle('is-playing', !audio.paused);
+      if (audio.currentTime > 0) root.classList.add('is-started');
+      label.textContent = audio.paused ? (audio.currentTime > 0 && !audio.ended ? 'Continue' : label.dataset.play) : 'Pause';
+      root.querySelector('[data-listen-seek]').value = known ? (audio.currentTime / audio.duration) * 1000 : 0;
+      root.querySelector('[data-listen-time]').textContent = known ? `${clock(audio.currentTime)} / ${clock(audio.duration)}` : '';
+    };
+
+    // Media events do not bubble, so they are caught on the way down.
+    for (const type of ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata']) {
+      document.addEventListener(type, (event) => event.target.matches?.('[data-listen] audio') && refresh(event.target), true);
+    }
+
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-listen-toggle]');
+      if (!button) return;
+      const audio = button.closest('[data-listen]').querySelector('audio');
+      if (audio.paused) {
+        audio.play().catch(() => {
+          button.querySelector('[data-listen-label]').textContent = 'The recording could not be played';
+        });
+      } else audio.pause();
+    });
+
+    document.addEventListener('input', (event) => {
+      if (!event.target.matches('[data-listen-seek]')) return;
+      const audio = event.target.closest('[data-listen]').querySelector('audio');
+      if (Number.isFinite(audio.duration)) audio.currentTime = (event.target.value / 1000) * audio.duration;
+    });
+  })();
+</script>
