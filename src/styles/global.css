@@ -30,17 +30,33 @@
 
 :root {
   color-scheme: light;
-  --bg: #f6efe4;
-  --paper: #fffaf1;
-  --paper-soft: #fbf4e9;
-  --ink: #242018;
-  --muted: #73685c;
-  --line: #e3d4c1;
-  --line-strong: #a08d78;
-  --accent: #285f68;
-  --accent-strong: #183f46;
+  --bg: #f7ead8;
+  --glow: #fff6e6;
+  --paper: #fff6e8;
+  --ink: #32241b;
+  --muted: #755c49;
+  --line: #e6cfb3;
+  --line-strong: #a5866a;
+  --accent: #8a3b3b;
+  --accent-strong: #662828;
+  --select: #f0cfae;
   font-family: "Frank Ruhl Libre", Georgia, "Times New Roman", serif;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Evening light: a lamp on a dark table, never pure black or white. */
+:root[data-light="evening"] {
+  color-scheme: dark;
+  --bg: #211915;
+  --glow: #3a2a1f;
+  --paper: #2b211b;
+  --ink: #eadcc8;
+  --muted: #b5a08a;
+  --line: #45362c;
+  --line-strong: #83705c;
+  --accent: #e3ab75;
+  --accent-strong: #f1c597;
+  --select: #6b4a30;
 }
 
 * {
@@ -53,9 +69,8 @@
 
 body {
   margin: 0;
-  background:
-    linear-gradient(180deg, rgba(255, 250, 241, 0.78), rgba(246, 239, 228, 0) 18rem),
-    var(--bg);
+  background: radial-gradient(ellipse 85rem 48rem at 50% -10rem, var(--glow), color-mix(in srgb, var(--glow) 45%, var(--bg)) 45%, var(--bg)) no-repeat var(--bg);
+  transition: background-color 400ms ease, color 400ms ease;
   color: var(--ink);
   text-rendering: optimizeLegibility;
 }
@@ -76,7 +91,7 @@ textarea:focus-visible {
 }
 
 ::selection {
-  background: #cfe0df;
+  background: var(--select);
 }
 
 .site-header {
@@ -114,6 +129,24 @@ textarea:focus-visible {
 .site-header nav a[aria-current] {
   color: var(--accent-strong);
   text-decoration-color: currentColor;
+}
+
+.light-toggle {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+
+.light-toggle:hover {
+  color: var(--accent-strong);
+}
+
+:root:not([data-light="evening"]) .to-day,
+:root[data-light="evening"] .to-evening {
+  display: none;
 }
 
 .hero,
@@ -316,19 +349,28 @@ textarea:focus-visible {
 }
 
 .story-page {
-  max-width: 700px;
+  max-width: 660px;
 }
 
+.story-heading {
+  padding-block: clamp(1rem, 5vh, 3rem) clamp(2rem, 6vh, 3.5rem);
+  text-align: center;
+}
+
+.story-heading h1 {
+  margin-inline: auto;
+}
+
+.story-heading .story-meta {
+  justify-content: center;
+}
+
+/* No frame around the story: only the text, at the size of a book held close. */
 .story-body {
-  margin-top: 2.25rem;
-  background: linear-gradient(180deg, var(--paper), var(--paper-soft));
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  box-shadow: 0 18px 45px rgba(69, 50, 31, 0.08);
-  padding: clamp(1.4rem, 5vw, 3.4rem);
-  font-size: clamp(1.25rem, 1.18rem + 0.3vw, 1.36rem);
-  line-height: 1.65;
+  font-size: clamp(1.3rem, 1.2rem + 0.45vw, 1.45rem);
+  line-height: 1.7;
   overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 
 .story-body p {
@@ -339,8 +381,75 @@ textarea:focus-visible {
   margin-bottom: 0;
 }
 
+.next-story,
+.opening {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.next-story {
+  margin-top: 4.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+  text-align: center;
+}
+
+.next-story span {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.next-story strong {
+  display: block;
+  margin: 0.3rem 0 0.6rem;
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.next-story q {
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.55;
+  quotes: none;
+}
+
+.next-story:hover strong,
+.opening:hover h2 {
+  color: var(--accent);
+}
+
+.opening {
+  margin-top: 3rem;
+  border-radius: 10px;
+  background: var(--paper);
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+.opening h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.opening p {
+  margin: 0.9rem 0 1.3rem;
+  font-size: clamp(1.3rem, 1.2rem + 0.45vw, 1.45rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.keep-reading {
+  color: var(--accent);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+
 .comments-wrap {
-  max-width: 700px;
+  max-width: 660px;
   padding-top: 0;
 }
 
@@ -482,15 +591,12 @@ textarea:focus-visible {
     flex-direction: column;
   }
 
-  /* On phones the page itself is the paper, so the text gets the full width. */
   .story-body {
-    margin-top: 1.75rem;
-    border-width: 1px 0 0;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
     hyphens: auto;
-    padding: 1.75rem 0 0;
+  }
+
+  .site-header nav {
+    gap: 0.9rem;
   }
 }
 

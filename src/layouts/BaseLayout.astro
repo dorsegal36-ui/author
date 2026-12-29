@@ -18,9 +18,33 @@ const isLibrary = Astro.url.pathname.replace(/(\.html|\/)$/, '').endsWith('/libr
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fbf5ea" />
+    <meta name="theme-color" content="#fff4e2" />
     <link rel="icon" type="image/svg+xml" href={`${basePath}/favicon.svg`} />
     <title>{pageTitle}</title>
+    <script is:inline id="light-script">
+      // Daylight or evening light: the reader's saved choice, otherwise the device setting.
+      (() => {
+        const root = document.documentElement;
+        const setLight = (light) => {
+          root.dataset.light = light;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light === 'evening' ? '#211915' : '#fff4e2');
+        };
+        let saved = null;
+        try {
+          saved = localStorage.getItem('light');
+        } catch {}
+        setLight(saved ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'evening' : 'day'));
+
+        document.addEventListener('click', (event) => {
+          if (!event.target.closest('[data-light-toggle]')) return;
+          const next = root.dataset.light === 'evening' ? 'day' : 'evening';
+          setLight(next);
+          try {
+            localStorage.setItem('light', next);
+          } catch {}
+        });
+      })();
+    </script>
     <script is:inline define:vars={{ basePath }}>
       const adminAuthTokens = [
         'invite_token=',
@@ -41,6 +65,10 @@ const isLibrary = Astro.url.pathname.replace(/(\.html|\/)$/, '').endsWith('/libr
     <header class="site-header">
       <a class="brand" href={`${basePath}/`}>Stories</a>
       <nav aria-label="Primary navigation">
+        <button class="light-toggle" type="button" data-light-toggle>
+          <span class="to-evening">Evening light</span>
+          <span class="to-day">Daylight</span>
+        </button>
         <a href={`${basePath}/library`} aria-current={isLibrary ? 'page' : undefined}>Library</a>
       </nav>
     </header>

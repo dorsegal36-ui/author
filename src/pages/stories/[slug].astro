@@ -5,17 +5,21 @@ import { getPublishedStories, getStorySlug } from '@/lib/stories';
 
 export async function getStaticPaths() {
   const stories = await getPublishedStories();
-  return stories.map((story) => ({
-    params: { slug: getStorySlug(story) },
-    props: { story }
-  }));
+  return stories.map((story) => {
+    const sameLanguage = stories.filter((other) => other.data.language === story.data.language);
+    const next = sameLanguage[(sameLanguage.indexOf(story) + 1) % sameLanguage.length];
+    return {
+      params: { slug: getStorySlug(story) },
+      props: { story, nextStory: next === story ? undefined : next }
+    };
+  });
 }
 
-const { story } = Astro.props;
+const { story, nextStory } = Astro.props;
 const { Content } = await story.render();
 ---
 
-<StoryLayout story={story}>
+<StoryLayout story={story} nextStory={nextStory}>
   <Content />
   <Comments slot="comments" pageIdentifier={getStorySlug(story)} pageTitle={story.data.title} />
 </StoryLayout>

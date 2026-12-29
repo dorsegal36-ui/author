@@ -1,13 +1,15 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import { getStoryAuthor, isRtl, languageCodes, languageLabels, type Story } from '@/lib/stories';
+import { getStoryAuthor, isRtl, languageCodes, getStorySlug, languageLabels, type Story } from '@/lib/stories';
+import { formatReadingTime, storyOpening } from '@/lib/storyReading.mjs';
 import { formatWrittenYear } from '@/lib/storyDates.mjs';
 
 interface Props {
   story: Story;
+  nextStory?: Story;
 }
 
-const { story } = Astro.props;
+const { story, nextStory } = Astro.props;
 const languageCode = languageCodes[story.data.language];
 const direction = isRtl(story.data.language) ? 'rtl' : 'ltr';
 const writtenYear = formatWrittenYear(story.data.writtenAt);
@@ -24,11 +26,21 @@ const author = getStoryAuthor(story);
         <span>{author}</span>
         <span>{languageLabels[story.data.language]}</span>
         <span>{writtenYear}</span>
+        <span dir="ltr">{formatReadingTime(story.body)}</span>
       </p>
     </header>
     <div class="story-body" lang={languageCode}>
       <slot />
     </div>
+    {
+      nextStory && (
+        <a class="next-story" href={`${basePath}/stories/${getStorySlug(nextStory)}`}>
+          <span>Next story</span>
+          <strong lang={languageCode}>{nextStory.data.title}</strong>
+          <q lang={languageCode}>{storyOpening(nextStory.body, 24)}</q>
+        </a>
+      )
+    }
   </article>
   <section class="comments-wrap">
     <slot name="comments" />
