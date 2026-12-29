@@ -29,11 +29,11 @@ const isConfigured = Boolean(supabaseUrl && supabaseAnonKey);
         <form class="comment-form" data-comment-form>
           <label class="comment-field">
             <span>Name <small>optional</small></span>
-            <input name="authorName" type="text" maxlength="80" autocomplete="name" />
+            <input name="authorName" type="text" maxlength="80" autocomplete="name" dir="auto" />
           </label>
           <label class="comment-field">
             <span>Comment</span>
-            <textarea name="body" maxlength="2000" rows="5" required></textarea>
+            <textarea name="body" maxlength="2000" rows="5" dir="auto" required></textarea>
           </label>
           <label class="honeypot">
             Website

@@ -9,7 +9,9 @@ const stories = defineCollection({
     writtenAt: z.coerce.date(),
     publishedAt: z.coerce.date(),
     draft: z.boolean().default(false),
-    sourceFile: z.string().optional()
+    sourceFile: z.string().optional(),
+    series: z.string().optional(),
+    part: z.number().int().positive().optional()
   })
 });
 

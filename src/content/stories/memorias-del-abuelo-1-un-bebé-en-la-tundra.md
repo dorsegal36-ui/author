@@ -1,5 +1,7 @@
 ---
 title: Memorias del abuelo - 1 - Un bebé en la tundra
+series: "Memorias del abuelo"
+part: 1
 language: spanish
 author: "Dor Segal"
 writtenAt: 2026-02-04

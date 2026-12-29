@@ -1,0 +1,24 @@
+---
+import { BUTTONDOWN_USERNAME } from '@/lib/site.mjs';
+
+const username = import.meta.env.PUBLIC_BUTTONDOWN_USERNAME || BUTTONDOWN_USERNAME;
+---
+
+{
+  username && (
+    <form
+      class="newsletter"
+      action={`https://buttondown.com/api/emails/embed-subscribe/${username}`}
+      method="post"
+    >
+      <h2>Get the next story by email</h2>
+      <p>One email when there is a new story, and nothing else.</p>
+      <div class="newsletter-row">
+        <label for="newsletter-email">Your email</label>
+        <input id="newsletter-email" type="email" name="email" autocomplete="email" required />
+        <input type="hidden" name="embed" value="1" />
+        <button type="submit">Send me new stories</button>
+      </div>
+    </form>
+  )
+}

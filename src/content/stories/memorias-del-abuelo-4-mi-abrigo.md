@@ -1,5 +1,7 @@
 ---
 title: "Memorias del abuelo - 4 - Mi abrigo"
+series: "Memorias del abuelo"
+part: 4
 language: "spanish"
 author: "Dor Segal"
 writtenAt: "2026-05-14"

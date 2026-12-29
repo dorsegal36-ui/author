@@ -1,0 +1,40 @@
+---
+import { getStorySlug, languageCodes, storiesByLanguage, type Story } from '@/lib/stories';
+import { readingMinutes } from '@/lib/storyReading.mjs';
+
+interface Props {
+  stories: Story[];
+}
+
+const groups = storiesByLanguage(Astro.props.stories).filter((group) => group.stories.length);
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<nav class="shelf" aria-label="All stories on the shelf">
+  {
+    groups.map((group) => (
+      <div class="shelf-group" data-language={group.language}>
+        <div class="books">
+          {/* Longer stories make thicker books. */}
+          {group.stories.map((story) => (
+            <a
+              class="book"
+              href={`${basePath}/stories/${getStorySlug(story)}`}
+              data-series={story.data.series}
+              lang={languageCodes[group.language]}
+              style={`--minutes: ${readingMinutes(story.body)}`}
+            >
+              {story.data.title.trim()}
+            </a>
+          ))}
+        </div>
+        <a class="shelf-label" href={`${basePath}/library#${group.language}`}>
+          <strong>{group.label}</strong>
+          <span>
+            {group.stories.length} {group.stories.length === 1 ? 'story' : 'stories'}
+          </span>
+        </a>
+      </div>
+    ))
+  }
+</nav>

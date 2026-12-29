@@ -1,5 +1,7 @@
 ---
 title: "Memorias del abuelo - 3 - Un pañuelo negro"
+series: "Memorias del abuelo"
+part: 3
 language: "spanish"
 author: "Dor Segal"
 writtenAt: "2026-05-14"

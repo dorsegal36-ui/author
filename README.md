@@ -1,4 +1,4 @@
-# Stories
+# Quiet Fictions
 
 A static story website built with Astro, Decap CMS, Netlify, and Disqus.
 
@@ -33,3 +33,11 @@ Use these build settings:
 - Node version: current LTS
 
 The site can use the default Netlify subdomain first. A custom domain can be added later in Netlify domain settings.
+
+## Series
+
+Give each part the same `series` name and its own `part` number in the frontmatter. The site then shows "part 2 of 4", lists all parts and links them in order.
+
+## Emails about new stories
+
+The feed is at `/rss.xml`. To let readers subscribe, create a Buttondown account, turn on its RSS-to-email automation with that feed, and put the account's username in `src/lib/site.mjs`. The sign-up form appears once the username is set.

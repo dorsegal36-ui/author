@@ -1,35 +1,47 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getPublishedStories, getStoryAuthor, getStorySlug, languageLabels, storiesByLanguage } from '@/lib/stories';
+import Newsletter from '@/components/Newsletter.astro';
+import Shelf from '@/components/Shelf.astro';
+import { getPublishedStories, getStorySlug, languageCodes, languageLabels } from '@/lib/stories';
+import { partTitle, seriesLabel } from '@/lib/series.mjs';
+import { SITE_NAME } from '@/lib/site.mjs';
+import { formatReadingTime, storyOpening } from '@/lib/storyReading.mjs';
 import { formatWrittenYear } from '@/lib/storyDates.mjs';
 
 const stories = await getPublishedStories();
-const groups = storiesByLanguage(stories);
-const recent = stories.slice(0, 5);
+const [newest, ...older] = stories;
+const recent = older.slice(0, 5);
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<BaseLayout title="Stories">
+<BaseLayout title={SITE_NAME}>
   <section class="hero">
     <h1>A quiet place for short stories.</h1>
     <p class="lede">
-      A multilingual archive of fiction and fragments, organized for reading rather than scrolling.
+      I'm Dor Segal. I write short stories in Hebrew, Spanish and English.
     </p>
 
-    <div class="language-grid" aria-label="Story languages">
-      {
-        groups.map((group) => (
-          <a class="language-card" href={`${basePath}/library#${group.language}`}>
-            <strong>{group.label}</strong>
-            <span>
-              {group.stories.length} {group.stories.length === 1 ? 'story' : 'stories'}
-            </span>
-          </a>
-        ))
-      }
-    </div>
+    <Shelf stories={stories} />
 
-    <h2 class="section-title">Recent stories</h2>
+    {
+      newest && (
+        <a
+          class="opening"
+          data-language={newest.data.language}
+          href={`${basePath}/stories/${getStorySlug(newest)}`}
+          dir={newest.data.language === 'hebrew' ? 'rtl' : 'ltr'}
+        >
+          <h2 lang={languageCodes[newest.data.language]}>{partTitle(newest.data)}</h2>
+          <p lang={languageCodes[newest.data.language]}>{storyOpening(newest.body)}</p>
+          <span class="story-meta">
+            <span class="keep-reading">Keep reading</span>
+            <span dir="ltr">{formatReadingTime(newest.body)}</span>
+          </span>
+        </a>
+      )
+    }
+
+    <h2 class="section-title">More recent stories</h2>
     <div class="story-list">
       {
         recent.map((story) => (
@@ -38,11 +50,16 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
             href={`${basePath}/stories/${getStorySlug(story)}`}
             dir={story.data.language === 'hebrew' ? 'rtl' : 'ltr'}
           >
-            <strong>{story.data.title}</strong>
-            <span>{getStoryAuthor(story)} | {languageLabels[story.data.language]} | {formatWrittenYear(story.data.writtenAt)}</span>
+            <strong lang={languageCodes[story.data.language]}>{partTitle(story.data)}</strong>
+            <span class="story-meta">
+              {story.data.series && <span>{seriesLabel(story, stories)}</span>}
+              <span>{languageLabels[story.data.language]}</span>
+              <span>{formatWrittenYear(story.data.writtenAt)}</span>
+            </span>
           </a>
         ))
       }
     </div>
+    <Newsletter />
   </section>
 </BaseLayout>
