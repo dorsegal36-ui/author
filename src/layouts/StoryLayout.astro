@@ -19,8 +19,8 @@ const author = getStoryAuthor(story);
 
 <BaseLayout title={story.data.title} description={`Read ${story.data.title}.`}>
   <article class="story-page" dir={direction}>
-    <a class="back-link" href={`${basePath}/library`}>Back to library</a>
-    <header class="story-heading">
+    <header class="story-heading" data-language={story.data.language}>
+      <a class="back-link" href={`${basePath}/library`}>Back to library</a>
       <h1 lang={languageCode}>{story.data.title}</h1>
       <p class="story-meta">
         <span>{author}</span>
@@ -29,18 +29,20 @@ const author = getStoryAuthor(story);
         <span dir="ltr">{formatReadingTime(story.body)}</span>
       </p>
     </header>
+    <div class="story-text">
     <div class="story-body" lang={languageCode}>
       <slot />
     </div>
     {
       nextStory && (
-        <a class="next-story" href={`${basePath}/stories/${getStorySlug(nextStory)}`}>
+        <a class="next-story" data-language={story.data.language} href={`${basePath}/stories/${getStorySlug(nextStory)}`}>
           <span>Next story</span>
           <strong lang={languageCode}>{nextStory.data.title}</strong>
           <q lang={languageCode}>{storyOpening(nextStory.body, 24)}</q>
         </a>
       )
     }
+    </div>
   </article>
   <section class="comments-wrap">
     <slot name="comments" />

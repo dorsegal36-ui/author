@@ -8,10 +8,13 @@ function plainText(markdown) {
     .trim();
 }
 
-export function formatReadingTime(markdown) {
+export function readingMinutes(markdown) {
   const words = plainText(markdown).split(' ').filter(Boolean).length;
-  const minutes = Math.max(1, Math.round(words / WORDS_PER_MINUTE));
-  return `${minutes} min read`;
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
+
+export function formatReadingTime(markdown) {
+  return `${readingMinutes(markdown)} min read`;
 }
 
 // The opening of a story: whole sentences up to maxWords, or a clean cut if the first one is longer.

@@ -40,6 +40,11 @@
   --accent: #8a3b3b;
   --accent-strong: #662828;
   --select: #f0cfae;
+  --english: #2e4756;
+  --spanish: #8a3b3b;
+  --hebrew: #4d5a3a;
+  --on-cover: #fff3e0;
+  --wood: #b98b5e;
   font-family: "Frank Ruhl Libre", Georgia, "Times New Roman", serif;
   -webkit-text-size-adjust: 100%;
 }
@@ -57,6 +62,22 @@
   --accent: #e3ab75;
   --accent-strong: #f1c597;
   --select: #6b4a30;
+  --english: #2b4553;
+  --spanish: #75332f;
+  --hebrew: #465235;
+  --wood: #6d4c33;
+}
+
+[data-language="english"] {
+  --cover: var(--english);
+}
+
+[data-language="spanish"] {
+  --cover: var(--spanish);
+}
+
+[data-language="hebrew"] {
+  --cover: var(--hebrew);
 }
 
 * {
@@ -99,7 +120,7 @@ textarea:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: 880px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 1.5rem 1.25rem 0.75rem;
 }
@@ -151,9 +172,9 @@ textarea:focus-visible {
 
 .hero,
 .library,
-.story-page,
+.story-text,
 .comments-wrap {
-  max-width: 880px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 2.5rem 1.25rem;
 }
@@ -171,7 +192,7 @@ textarea:focus-visible {
 }
 
 .story-heading h1 {
-  font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+  font-size: clamp(2.4rem, 7vw, 4.25rem);
   line-height: 1.12;
 }
 
@@ -188,34 +209,87 @@ textarea:focus-visible {
   text-wrap: pretty;
 }
 
-.language-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+/* The shelf: every story is a book, coloured by language. */
+.shelf {
+  display: flex;
   margin-top: 2.75rem;
-  border-block: 1px solid var(--line);
+  overflow-x: auto;
+  padding-top: 14px;
 }
 
-.language-card {
-  padding: 1.15rem 1.25rem 1.2rem;
+.shelf-group {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.books {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: 2px;
+  border-bottom: 12px solid var(--wood);
+  padding-inline: 6px 20px;
+}
+
+.book {
+  flex: 1 0 calc(26px + var(--minutes) * 1px);
+  max-width: calc(34px + var(--minutes) * 1.4px);
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  border-radius: 3px 3px 0 0;
+  background: var(--cover);
+  box-shadow: inset 0 14px 0 -11px rgb(255 243 224 / 0.35), inset 0 -14px 0 -11px rgb(255 243 224 / 0.35);
+  color: var(--on-cover);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 1.5rem 0;
+  text-decoration: none;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transition: translate 180ms ease;
+}
+
+.book:nth-child(4n + 2) {
+  min-height: 212px;
+}
+
+.book:nth-child(5n + 3) {
+  min-height: 176px;
+}
+
+.book:nth-child(3n + 2) {
+  background: color-mix(in srgb, var(--cover) 84%, black);
+}
+
+.book:nth-child(3n) {
+  background: color-mix(in srgb, var(--cover) 92%, white);
+}
+
+.book:hover,
+.book:focus-visible {
+  translate: 0 -12px;
+}
+
+.book:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--on-cover);
+}
+
+.shelf-label {
+  padding: 0.7rem 6px 0;
   text-decoration: none;
 }
 
-.language-card:first-child {
-  padding-inline-start: 0;
-}
-
-.language-card + .language-card {
-  border-inline-start: 1px solid var(--line);
-}
-
-.language-card strong {
+.shelf-label strong {
   display: block;
   color: var(--ink);
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 500;
 }
 
-.language-card span,
+.shelf-label span,
 .story-meta {
   color: var(--muted);
   font-size: 1rem;
@@ -248,7 +322,7 @@ textarea:focus-visible {
   text-wrap: pretty;
 }
 
-.language-card strong,
+.shelf-label strong,
 .story-card strong {
   text-decoration: underline transparent 1px;
   text-underline-offset: 0.2em;
@@ -257,7 +331,7 @@ textarea:focus-visible {
     text-decoration-color 160ms ease;
 }
 
-.language-card:hover strong,
+.shelf-label:hover strong,
 .story-card:hover strong {
   color: var(--accent);
   text-decoration-color: currentColor;
@@ -286,7 +360,37 @@ textarea:focus-visible {
 }
 
 [data-story-group] {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 2.5rem;
+  margin-top: 3rem;
   scroll-margin-top: 1rem;
+}
+
+.group-cover {
+  border-radius: 6px;
+  background: var(--cover);
+  color: var(--on-cover);
+  padding: 1.5rem;
+}
+
+.group-cover h2 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.group-cover p {
+  margin: 0.4rem 0 0;
+}
+
+[data-story-group] .story-list {
+  margin-top: 0;
+}
+
+[data-story-group] .story-card:first-child {
+  border-top: 0;
 }
 
 .filters {
@@ -343,18 +447,31 @@ textarea:focus-visible {
 }
 
 .back-link {
-  display: inline-block;
-  margin-bottom: 2rem;
   font-size: 1.1rem;
 }
 
-.story-page {
+.story-text {
   max-width: 660px;
 }
 
+/* The cover of the story, in the colour of its language. */
 .story-heading {
-  padding-block: clamp(1rem, 5vh, 3rem) clamp(2rem, 6vh, 3.5rem);
+  margin-top: 0.75rem;
+  background: var(--cover);
+  color: var(--on-cover);
+  padding: 1.5rem 1.25rem clamp(3.5rem, 11vh, 6.5rem);
   text-align: center;
+}
+
+.story-heading .story-meta,
+.story-heading .back-link {
+  color: inherit;
+}
+
+.story-heading .back-link {
+  display: block;
+  width: fit-content;
+  margin: 0 auto clamp(2.5rem, 9vh, 5rem);
 }
 
 .story-heading h1 {
@@ -384,33 +501,32 @@ textarea:focus-visible {
 .next-story,
 .opening {
   display: block;
-  color: var(--ink);
+  border-radius: 6px;
+  background: var(--cover);
+  color: var(--on-cover);
   text-decoration: none;
 }
 
 .next-story {
   margin-top: 4.5rem;
-  border-top: 1px solid var(--line);
-  padding-top: 2rem;
+  padding: 2.25rem 1.5rem;
   text-align: center;
 }
 
 .next-story span {
-  color: var(--muted);
   font-size: 1.1rem;
 }
 
 .next-story strong {
   display: block;
-  margin: 0.3rem 0 0.6rem;
-  font-size: 1.8rem;
+  margin: 0.3rem 0 0.7rem;
+  font-size: 1.9rem;
   font-weight: 500;
   line-height: 1.2;
   text-wrap: balance;
 }
 
 .next-story q {
-  color: var(--muted);
   font-size: 1.2rem;
   line-height: 1.55;
   quotes: none;
@@ -418,14 +534,13 @@ textarea:focus-visible {
 
 .next-story:hover strong,
 .opening:hover h2 {
-  color: var(--accent);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
 }
 
 .opening {
   margin-top: 3rem;
-  border-radius: 10px;
-  background: var(--paper);
-  padding: clamp(1.5rem, 5vw, 3rem);
+  padding: clamp(1.75rem, 5vw, 3.25rem);
 }
 
 .opening h2 {
@@ -442,8 +557,12 @@ textarea:focus-visible {
   text-wrap: pretty;
 }
 
+.opening .story-meta {
+  color: inherit;
+  font-size: 1.1rem;
+}
+
 .keep-reading {
-  color: var(--accent);
   text-decoration: underline 1px;
   text-underline-offset: 0.2em;
 }
@@ -570,20 +689,47 @@ textarea:focus-visible {
   display: none;
 }
 
+/* Where one shelf is too short, a language moves to the next shelf down. */
+@media (min-width: 641px) and (max-width: 1060px) {
+  .shelf {
+    flex-wrap: wrap;
+    row-gap: 1.75rem;
+  }
+}
+
 @media (max-width: 640px) {
   .hero,
   .library,
-  .story-page,
+  .story-text,
   .comments-wrap {
     padding-top: 1.75rem;
   }
 
-  .language-card {
-    padding-inline: 0.9rem;
+  /* The shelf slides sideways, with books wide enough to tap. */
+  .shelf {
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
   }
 
-  .language-card strong {
-    font-size: 1.3rem;
+  .book {
+    flex-basis: calc(40px + var(--minutes) * 1px);
+    max-width: none;
+  }
+
+  [data-story-group] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .group-cover {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+  }
+
+  .group-cover p {
+    margin: 0;
   }
 
   .story-card {
