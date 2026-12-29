@@ -10,6 +10,7 @@ const stories = defineCollection({
     publishedAt: z.coerce.date(),
     draft: z.boolean().default(false),
     sourceFile: z.string().nullish(),
+    audio: z.string().nullish(),
     series: z.string().nullish(),
     part: z.number().int().positive().nullish()
   })

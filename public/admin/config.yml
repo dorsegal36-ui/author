@@ -52,6 +52,7 @@ collections:
       - { label: Story, name: body, widget: markdown, buttons: [bold, italic], editor_components: [], modes: [rich_text] }
       - { label: Written on, name: writtenAt, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}" }
       - { label: Published on, name: publishedAt, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}", hint: "The newest date is shown first on the home page." }
+      - { label: Recording, name: audio, widget: file, required: false, media_folder: /public/audio, public_folder: /audio, accept: "audio/*", hint: "Your voice reading the story. MP3 works best." }
       - { label: Series, name: series, widget: string, required: false, hint: "Only if the story is part of a series. Use the same name for every part." }
       - { label: Part, name: part, widget: number, value_type: int, min: 1, required: false, hint: "Its number in the series." }
       - { label: Author, name: author, widget: hidden, default: Dor Segal }
