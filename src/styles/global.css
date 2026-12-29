@@ -255,6 +255,11 @@ textarea:focus-visible {
   transition: translate 180ms ease;
 }
 
+/* Hebrew is turned the other way, so it also reads from the top of the spine down. */
+.spine-hebrew {
+  rotate: 180deg;
+}
+
 .book:nth-child(4n + 2) {
   min-height: 212px;
 }
