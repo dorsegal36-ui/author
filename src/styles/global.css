@@ -132,6 +132,10 @@ textarea:focus-visible {
   text-decoration: none;
 }
 
+.site-header {
+  white-space: nowrap;
+}
+
 .site-header nav {
   display: flex;
   gap: 1rem;
@@ -695,6 +699,7 @@ textarea:focus-visible {
 }
 
 .series-name {
+  text-wrap: balance;
   margin: 0 0 0.9rem;
   font-size: 1.2rem;
 }
@@ -865,6 +870,22 @@ textarea:focus-visible {
 
   .site-header nav {
     gap: 0.9rem;
+  }
+}
+
+/* Keep the menu on one line on the smallest phones. */
+@media (max-width: 374px) {
+  .brand {
+    font-size: 1.15rem;
+  }
+
+  .site-header {
+    gap: 0.6rem;
+  }
+
+  .site-header nav {
+    gap: 0.7rem;
+    font-size: 1rem;
   }
 }
 
