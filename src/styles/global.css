@@ -695,6 +695,10 @@ textarea:focus-visible {
     flex-wrap: wrap;
     row-gap: 1.75rem;
   }
+
+  .book {
+    flex-basis: calc(24px + var(--minutes) * 0.6px);
+  }
 }
 
 @media (max-width: 640px) {
