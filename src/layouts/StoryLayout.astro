@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import { getStoryAuthor, isRtl, languageLabels, type Story } from '@/lib/stories';
+import { getStoryAuthor, isRtl, languageCodes, languageLabels, type Story } from '@/lib/stories';
 import { formatWrittenYear } from '@/lib/storyDates.mjs';
 
 interface Props {
@@ -8,6 +8,7 @@ interface Props {
 }
 
 const { story } = Astro.props;
+const languageCode = languageCodes[story.data.language];
 const direction = isRtl(story.data.language) ? 'rtl' : 'ltr';
 const writtenYear = formatWrittenYear(story.data.writtenAt);
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -18,11 +19,14 @@ const author = getStoryAuthor(story);
   <article class="story-page" dir={direction}>
     <a class="back-link" href={`${basePath}/library`}>Back to library</a>
     <header class="story-heading">
-      <p class="eyebrow">{author} | {languageLabels[story.data.language]}</p>
-      <h1>{story.data.title}</h1>
-      <p class="story-year">{writtenYear}</p>
+      <h1 lang={languageCode}>{story.data.title}</h1>
+      <p class="story-meta">
+        <span>{author}</span>
+        <span>{languageLabels[story.data.language]}</span>
+        <span>{writtenYear}</span>
+      </p>
     </header>
-    <div class="story-body">
+    <div class="story-body" lang={languageCode}>
       <slot />
     </div>
   </article>

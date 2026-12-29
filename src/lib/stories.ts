@@ -10,6 +10,12 @@ export const languageLabels: Record<StoryLanguage, string> = {
   hebrew: 'Hebrew'
 };
 
+export const languageCodes: Record<StoryLanguage, string> = {
+  english: 'en',
+  spanish: 'es',
+  hebrew: 'he'
+};
+
 export const languageOrder: StoryLanguage[] = ['english', 'spanish', 'hebrew'];
 
 export function isRtl(language: StoryLanguage) {

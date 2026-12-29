@@ -9,6 +9,7 @@ interface Props {
 const { title, description = 'A multilingual archive of short stories.' } = Astro.props;
 const pageTitle = title === 'Stories' ? title : `${title} | Stories`;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isLibrary = Astro.url.pathname.replace(/(\.html|\/)$/, '').endsWith('/library');
 ---
 
 <!doctype html>
@@ -17,6 +18,8 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#fbf5ea" />
+    <link rel="icon" type="image/svg+xml" href={`${basePath}/favicon.svg`} />
     <title>{pageTitle}</title>
     <script is:inline define:vars={{ basePath }}>
       const adminAuthTokens = [
@@ -38,7 +41,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
     <header class="site-header">
       <a class="brand" href={`${basePath}/`}>Stories</a>
       <nav aria-label="Primary navigation">
-        <a href={`${basePath}/library`}>Library</a>
+        <a href={`${basePath}/library`} aria-current={isLibrary ? 'page' : undefined}>Library</a>
       </nav>
     </header>
     <main>

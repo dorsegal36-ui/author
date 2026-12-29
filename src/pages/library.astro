@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getPublishedStories, getStoryAuthor, getStorySlug, languageLabels, storiesByLanguage } from '@/lib/stories';
+import { getPublishedStories, getStoryAuthor, getStorySlug, languageCodes, storiesByLanguage } from '@/lib/stories';
 import { formatWrittenYear } from '@/lib/storyDates.mjs';
 import { storySearchText } from '@/lib/storySearch.mjs';
 
@@ -37,8 +37,11 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
                 data-story-card
                 data-search={storySearchText({ title: story.data.title, author: getStoryAuthor(story) })}
               >
-                <strong>{story.data.title}</strong>
-                <span>{getStoryAuthor(story)} | {languageLabels[story.data.language]} | {formatWrittenYear(story.data.writtenAt)}</span>
+                <strong lang={languageCodes[story.data.language]}>{story.data.title}</strong>
+                <span class="story-meta">
+                  <span>{getStoryAuthor(story)}</span>
+                  <span>{formatWrittenYear(story.data.writtenAt)}</span>
+                </span>
               </a>
             ))}
           </div>
