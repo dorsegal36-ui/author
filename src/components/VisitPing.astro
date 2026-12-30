@@ -1,0 +1,31 @@
+---
+const url = import.meta.env.PUBLIC_SUPABASE_URL;
+const key = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+---
+
+{
+  url && key && (
+    <script is:inline define:vars={{ url, key }}>
+      // Records one visit per browser tab: the first page opened, and nothing about the visitor.
+      (() => {
+        if (navigator.webdriver) return;
+        try {
+          if (sessionStorage.getItem('visit-sent')) return;
+          sessionStorage.setItem('visit-sent', '1');
+        } catch {
+          return;
+        }
+        let page = location.pathname;
+        try {
+          page = decodeURIComponent(page);
+        } catch {}
+        fetch(`${url.replace(/\/$/, '')}/rest/v1/visits`, {
+          method: 'POST',
+          headers: { apikey: key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ page: page.slice(0, 200) }),
+          keepalive: true
+        }).catch(() => {});
+      })();
+    </script>
+  )
+}
