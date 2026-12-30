@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import VisitPing from '@/components/VisitPing.astro';
 import { SITE_AUTHOR, SITE_NAME } from '@/lib/site.mjs';
 
 interface Props {
@@ -98,5 +99,6 @@ const isLibrary = Astro.url.pathname.replace(/(\.html|\/)$/, '').endsWith('/libr
     <footer class="site-footer">
       <p>{SITE_NAME}, short stories by {SITE_AUTHOR}</p>
     </footer>
+    <VisitPing />
   </body>
 </html>

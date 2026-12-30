@@ -43,3 +43,7 @@ Give each part the same `series` name and its own `part` number in the frontmatt
 ## Emails about new stories
 
 The feed is at `/rss.xml`. To let readers subscribe, create a Buttondown account, turn on its RSS-to-email automation with that feed, and put the account's username in `src/lib/site.mjs`. The sign-up form appears once the username is set.
+
+## Visits
+
+Run `docs/supabase-visits.sql` once in the Supabase SQL Editor. After that, each visit adds one row to the `visits` table with the page and the time. A Supabase database webhook on that table's inserts can pass each visit on to another service.
