@@ -1,10 +1,10 @@
 ---
-title: "I'm finally back home "
+title: "I'm finally back home"
+draft: true
 language: "english"
-author: "Dor Segal"
 writtenAt: "2026-05-14"
-publishedAt: 2026-05-13
-draft: false
+publishedAt: "2026-05-13"
+author: "Dor Segal"
 sourceFile: "I'm finally back home after a long.txt"
 ---
 
